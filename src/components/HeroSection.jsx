@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Volume2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
@@ -71,9 +71,7 @@ export default function HeroSection() {
           <div className="enter-touch">
             <span className="enter-touch__ring enter-touch__ring--1" aria-hidden="true" />
             <span className="enter-touch__ring enter-touch__ring--2" aria-hidden="true" />
-            <div className="enter-touch__core">
-              <Volume2 size={24} />
-            </div>
+            <div className="enter-touch__core" aria-hidden="true" />
           </div>
           <h2 className="enter-overlay__title" aria-label="We Promote">
             {'We Promote'.split('').map((char, idx) => (
