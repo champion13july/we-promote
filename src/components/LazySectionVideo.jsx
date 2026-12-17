@@ -20,7 +20,7 @@ export default function LazySectionVideo({ src, sectionRef }) {
           setShouldMount(false)
         }
       },
-      { rootMargin: '200px 0px', threshold: 0.01 }
+      { rootMargin: '600px 0px', threshold: 0.01 }
     )
 
     observer.observe(section)
