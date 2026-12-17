@@ -1,30 +1,15 @@
-import { useEffect, useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Volume2 } from 'lucide-react'
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
+  const [entered, setEntered] = useState(false)
 
   useEffect(() => {
     const section = sectionRef.current
     const video = videoRef.current
-    if (!section || !video) return
-
-    const unlockAudio = () => {
-      if (video.ended) return
-      video.muted = false
-      video.volume = 1
-      video.play().catch(() => {})
-      window.removeEventListener('touchend', unlockAudio)
-      window.removeEventListener('pointerdown', unlockAudio)
-      window.removeEventListener('click', unlockAudio)
-      window.removeEventListener('keydown', unlockAudio)
-    }
-
-    window.addEventListener('touchend', unlockAudio, { passive: true })
-    window.addEventListener('pointerdown', unlockAudio, { passive: true })
-    window.addEventListener('click', unlockAudio, { passive: true })
-    window.addEventListener('keydown', unlockAudio, { passive: true })
+    if (!section || !video || !entered) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -40,17 +25,49 @@ export default function HeroSection() {
     )
 
     observer.observe(section)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('touchend', unlockAudio)
-      window.removeEventListener('pointerdown', unlockAudio)
-      window.removeEventListener('click', unlockAudio)
-      window.removeEventListener('keydown', unlockAudio)
-    }
-  }, [])
+    return () => observer.disconnect()
+  }, [entered])
+
+  const handleEnter = () => {
+    setEntered(true)
+    const video = videoRef.current
+    if (!video) return
+    video.currentTime = 0
+    video.muted = false
+    video.volume = 1
+    video.play().catch(() => {})
+  }
 
   return (
     <section ref={sectionRef} className="hero" aria-label="We Promote Hero">
+      {!entered && (
+        <div
+          className="enter-overlay"
+          role="button"
+          tabIndex={0}
+          aria-label="Tap to Enter We Promote"
+          onClick={handleEnter}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') handleEnter()
+          }}
+        >
+          <div className="enter-overlay__card">
+            <img src="/logo.jpeg" alt="We Promote" className="enter-overlay__logo" />
+            <span className="eyebrow-mono">Brand Authority House</span>
+            <h2 className="enter-overlay__title">
+              Welcome to <span className="editorial-italic">We Promote</span>
+            </h2>
+            <p className="enter-overlay__sub">
+              Tap anywhere to meet Nova with sound
+            </p>
+            <span className="btn-primary enter-overlay__btn">
+              <Volume2 size={18} />
+              <span>Tap to Enter</span>
+            </span>
+          </div>
+        </div>
+      )}
+
       <div className="hero__ambient" aria-hidden="true" />
 
       <div className="hero__container">
@@ -101,8 +118,6 @@ export default function HeroSection() {
               ref={videoRef}
               className="hero__video"
               src="/hero-welcome.mp4"
-              autoPlay
-              muted
               playsInline
               preload="auto"
             />
