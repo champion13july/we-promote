@@ -52,7 +52,7 @@ export default function ScrollCanvasStage() {
         return
       }
 
-      canvas.style.opacity = '0.38'
+      canvas.style.opacity = '0.82'
       const span = Math.max(1, maxScroll - heroHeight * 0.6)
       const progress = Math.min(1, Math.max(0, (scrollY - heroHeight * 0.6) / span))
       const frameIndex = Math.min(
