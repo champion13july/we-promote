@@ -1712,3 +1712,86 @@ button {
     transform: translateY(0);
   }
 }
+
+/* Rocket Hold-to-Launch Intro */
+.enter-launch {
+  padding: 2.5rem 1.5rem;
+  justify-content: space-between;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.enter-launch__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.enter-launch__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(7, 13, 14, 0.72) 0%, rgba(7, 13, 14, 0.15) 35%, rgba(7, 13, 14, 0.2) 65%, rgba(7, 13, 14, 0.8) 100%);
+  pointer-events: none;
+}
+
+.enter-launch__top,
+.enter-launch__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hold-btn {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+
+.hold-btn--active {
+  transform: scale(1.08);
+}
+
+.hold-btn__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.hold-btn__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 3;
+}
+
+.hold-btn__progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 226.2;
+}
+
+.hold-btn__core {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #061018;
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, var(--gold) 140%);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+}

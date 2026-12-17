@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Rocket } from 'lucide-react'
+
+const HOLD_DURATION_MS = 1200
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
+  const introVideoRef = useRef(null)
+  const rafRef = useRef(null)
+  const holdStartRef = useRef(null)
   const [entered, setEntered] = useState(false)
+  const [isHolding, setIsHolding] = useState(false)
+  const [holdProgress, setHoldProgress] = useState(0)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -38,14 +45,13 @@ export default function HeroSection() {
       video.play().catch(() => {})
     }
     window.addEventListener('wheel', enterOnScroll, { once: true, passive: true })
-    window.addEventListener('touchmove', enterOnScroll, { once: true, passive: true })
-    return () => {
-      window.removeEventListener('wheel', enterOnScroll)
-      window.removeEventListener('touchmove', enterOnScroll)
-    }
+    return () => window.removeEventListener('wheel', enterOnScroll)
   }, [entered])
 
-  const handleEnter = () => {
+  const completeLaunch = () => {
+    cancelAnimationFrame(rafRef.current)
+    setIsHolding(false)
+    setHoldProgress(1)
     setEntered(true)
     const video = videoRef.current
     if (!video) return
@@ -55,36 +61,86 @@ export default function HeroSection() {
     video.play().catch(() => {})
   }
 
+  const startHold = () => {
+    if (entered) return
+    setIsHolding(true)
+    holdStartRef.current = performance.now()
+    const introVid = introVideoRef.current
+    if (introVid) {
+      introVid.play().catch(() => {})
+    }
+
+    const tick = (now) => {
+      const elapsed = now - holdStartRef.current
+      const pct = Math.min(1, elapsed / HOLD_DURATION_MS)
+      setHoldProgress(pct)
+      if (pct >= 1) {
+        completeLaunch()
+      } else {
+        rafRef.current = requestAnimationFrame(tick)
+      }
+    }
+    rafRef.current = requestAnimationFrame(tick)
+  }
+
+  const cancelHold = () => {
+    if (entered) return
+    cancelAnimationFrame(rafRef.current)
+    setIsHolding(false)
+    setHoldProgress(0)
+    const introVid = introVideoRef.current
+    if (introVid) {
+      introVid.pause()
+    }
+  }
+
+  const dashOffset = 226.2 * (1 - holdProgress)
+
   return (
     <section ref={sectionRef} className="hero" aria-label="We Promote Hero">
       {!entered && (
         <div
-          className="enter-overlay"
-          role="button"
-          tabIndex={0}
-          aria-label="Tap anywhere to enter We Promote"
-          onClick={handleEnter}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') handleEnter()
-          }}
+          className="enter-overlay enter-launch"
+          onPointerDown={startHold}
+          onPointerUp={cancelHold}
+          onPointerLeave={cancelHold}
+          onPointerCancel={cancelHold}
+          onContextMenu={(e) => e.preventDefault()}
         >
-          <div className="enter-touch">
-            <span className="enter-touch__ring enter-touch__ring--1" aria-hidden="true" />
-            <span className="enter-touch__ring enter-touch__ring--2" aria-hidden="true" />
-            <div className="enter-touch__core" aria-hidden="true" />
+          <video
+            ref={introVideoRef}
+            className="enter-launch__video"
+            src="/videos/intro-launch.mp4"
+            muted
+            playsInline
+            preload="auto"
+          />
+          <div className="enter-launch__scrim" aria-hidden="true" />
+
+          <div className="enter-launch__top">
+            <h2 className="enter-overlay__title">
+              We <span className="editorial-italic">Promote</span>
+            </h2>
           </div>
-          <h2 className="enter-overlay__title" aria-label="We Promote">
-            {'We Promote'.split('').map((char, idx) => (
-              <span
-                key={idx}
-                className={`enter-letter ${idx >= 3 ? 'editorial-italic' : ''}`}
-                style={{ animationDelay: `${idx * 0.065}s` }}
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            ))}
-          </h2>
-          <p className="enter-overlay__sub">Tap to enter</p>
+
+          <div className="enter-launch__bottom">
+            <div className={`hold-btn ${isHolding ? 'hold-btn--active' : ''}`}>
+              <svg className="hold-btn__ring" viewBox="0 0 80 80" aria-hidden="true">
+                <circle className="hold-btn__track" cx="40" cy="40" r="36" />
+                <circle
+                  className="hold-btn__progress"
+                  cx="40"
+                  cy="40"
+                  r="36"
+                  style={{ strokeDashoffset: dashOffset }}
+                />
+              </svg>
+              <div className="hold-btn__core">
+                <Rocket size={22} />
+              </div>
+            </div>
+            <p className="enter-overlay__sub">Hold to Launch</p>
+          </div>
         </div>
       )}
 
