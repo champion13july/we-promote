@@ -8,6 +8,7 @@ import ServicesAndIndustriesSection from './components/ServicesAndIndustriesSect
 import ProcessSection from './components/ProcessSection'
 import ContactAndFooterSection from './components/ContactAndFooterSection'
 import NovaGuide from './components/NovaGuide'
+import ScrollCanvasStage from './components/ScrollCanvasStage'
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -59,6 +60,7 @@ export default function App() {
       <div className="scroll-progress" aria-hidden="true">
         <div ref={progressRef} className="scroll-progress__bar" />
       </div>
+      <ScrollCanvasStage />
       <Navbar scrolled={scrolled} />
       <main id="top">
         <HeroSection />
