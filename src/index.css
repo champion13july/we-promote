@@ -1559,3 +1559,10 @@ button {
     gap: 0.65rem;
   }
 }
+
+/* GPU compositing & scroll performance */
+.section-video-bg__media,
+.marquee-track {
+  will-change: transform;
+  transform: translateZ(0);
+}
