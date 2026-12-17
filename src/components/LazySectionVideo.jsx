@@ -3,8 +3,23 @@ import { useEffect, useRef, useState } from 'react'
 export default function LazySectionVideo({ src, sectionRef }) {
   const videoRef = useRef(null)
   const [shouldMount, setShouldMount] = useState(false)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  )
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const onChange = (e) => setIsMobile(e.matches)
+    setIsMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (isMobile) {
+      setShouldMount(false)
+      return
+    }
     const section = sectionRef.current
     if (!section) return
 
@@ -25,13 +40,15 @@ export default function LazySectionVideo({ src, sectionRef }) {
 
     observer.observe(section)
     return () => observer.disconnect()
-  }, [sectionRef])
+  }, [sectionRef, isMobile])
 
   useEffect(() => {
     if (shouldMount && videoRef.current) {
       videoRef.current.play().catch(() => {})
     }
   }, [shouldMount])
+
+  if (isMobile) return null
 
   return (
     <div className="section-video-bg" aria-hidden="true">
