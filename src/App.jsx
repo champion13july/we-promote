@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import BrandPillarsSection from './components/BrandPillarsSection'
@@ -27,6 +28,7 @@ export default function App() {
         <ProcessSection />
         <ContactAndFooterSection />
       </main>
+      <SpeedInsights />
     </div>
   )
 }
