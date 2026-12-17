@@ -62,7 +62,7 @@ export default function HeroSection() {
             </p>
             <span className="btn-primary enter-overlay__btn">
               <Volume2 size={18} />
-              <span>Tap to Enter</span>
+              <span>Enter Experience</span>
             </span>
           </div>
         </div>
