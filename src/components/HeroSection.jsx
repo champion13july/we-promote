@@ -10,34 +10,28 @@ export default function HeroSection() {
     const video = videoRef.current
     if (!section || !video) return
 
-    const tryPlayWithSound = () => {
+    const unlockAudio = () => {
       if (video.ended) return
       video.muted = false
-      video.play().catch(() => {
-        // Browser blocked unmuted autoplay; play muted and unmute on first interaction
-        video.muted = true
-        video.play().catch(() => {})
-      })
+      video.volume = 1
+      video.play().catch(() => {})
+      window.removeEventListener('touchend', unlockAudio)
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('click', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
     }
 
-    const unmuteOnInteract = () => {
-      if (!video.ended) {
-        video.muted = false
-        if (video.paused) {
-          video.play().catch(() => {})
-        }
-      }
-      window.removeEventListener('pointerdown', unmuteOnInteract)
-      window.removeEventListener('keydown', unmuteOnInteract)
-    }
-
-    window.addEventListener('pointerdown', unmuteOnInteract, { once: true })
-    window.addEventListener('keydown', unmuteOnInteract, { once: true })
+    window.addEventListener('touchend', unlockAudio, { passive: true })
+    window.addEventListener('pointerdown', unlockAudio, { passive: true })
+    window.addEventListener('click', unlockAudio, { passive: true })
+    window.addEventListener('keydown', unlockAudio, { passive: true })
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          tryPlayWithSound()
+          if (!video.ended) {
+            video.play().catch(() => {})
+          }
         } else {
           video.pause()
         }
@@ -48,8 +42,10 @@ export default function HeroSection() {
     observer.observe(section)
     return () => {
       observer.disconnect()
-      window.removeEventListener('pointerdown', unmuteOnInteract)
-      window.removeEventListener('keydown', unmuteOnInteract)
+      window.removeEventListener('touchend', unlockAudio)
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('click', unlockAudio)
+      window.removeEventListener('keydown', unlockAudio)
     }
   }, [])
 
@@ -106,6 +102,7 @@ export default function HeroSection() {
               className="hero__video"
               src="/hero-welcome.mp4"
               autoPlay
+              muted
               playsInline
               preload="auto"
             />
