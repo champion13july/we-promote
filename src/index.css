@@ -1636,3 +1636,65 @@ button {
 .enter-overlay__btn {
   margin-top: 0.35rem;
 }
+
+/* Borderless Touch Ripple Intro */
+.enter-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.enter-touch {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.enter-touch__core {
+  position: relative;
+  z-index: 2;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #061018;
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, var(--gold) 140%);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.enter-overlay:hover .enter-touch__core,
+.enter-overlay:active .enter-touch__core {
+  transform: scale(1.08);
+}
+
+.enter-touch__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  animation: touchRipple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.enter-touch__ring--2 {
+  border-color: rgba(216, 192, 138, 0.5);
+  animation-delay: 1.1s;
+}
+
+@keyframes touchRipple {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}

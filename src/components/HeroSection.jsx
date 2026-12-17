@@ -62,26 +62,23 @@ export default function HeroSection() {
           className="enter-overlay"
           role="button"
           tabIndex={0}
-          aria-label="Tap to Enter We Promote"
+          aria-label="Tap anywhere to enter We Promote"
           onClick={handleEnter}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') handleEnter()
           }}
         >
-          <div className="enter-overlay__card">
-            <img src="/logo.jpeg" alt="We Promote" className="enter-overlay__logo" />
-            <span className="eyebrow-mono">Brand Authority House</span>
-            <h2 className="enter-overlay__title">
-              Welcome to <span className="editorial-italic">We Promote</span>
-            </h2>
-            <p className="enter-overlay__sub">
-              Tap anywhere to meet Nova with sound
-            </p>
-            <span className="btn-primary enter-overlay__btn">
-              <Volume2 size={18} />
-              <span>Enter Experience</span>
-            </span>
+          <div className="enter-touch">
+            <span className="enter-touch__ring enter-touch__ring--1" aria-hidden="true" />
+            <span className="enter-touch__ring enter-touch__ring--2" aria-hidden="true" />
+            <div className="enter-touch__core">
+              <Volume2 size={24} />
+            </div>
           </div>
+          <h2 className="enter-overlay__title">
+            We <span className="editorial-italic">Promote</span>
+          </h2>
+          <p className="enter-overlay__sub">Tap anywhere to enter</p>
         </div>
       )}
 
