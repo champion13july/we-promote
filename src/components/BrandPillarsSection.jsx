@@ -1,30 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Globe2 } from 'lucide-react'
 import { COUNTRIES, PILLARS } from '../data/siteData'
+import LazySectionVideo from './LazySectionVideo'
 
 export default function BrandPillarsSection() {
   const sectionRef = useRef(null)
-  const videoRef = useRef(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-    if (!section || !video) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <section
@@ -32,18 +12,7 @@ export default function BrandPillarsSection() {
       id="about"
       className="section section--bordered section--video"
     >
-      <div className="section-video-bg" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="section-video-bg__media"
-          src="/videos/about.mp4"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-        <div className="section-video-bg__scrim" />
-      </div>
+      <LazySectionVideo src="/videos/about.mp4" sectionRef={sectionRef} />
 
       <div className="container section-video-content">
         <div className="pillars-header">

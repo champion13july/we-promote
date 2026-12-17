@@ -1,46 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { CASE_STUDIES, FEATURED_BRANDS, MARQUEE_TAGS } from '../data/siteData'
+import LazySectionVideo from './LazySectionVideo'
 
 export default function WorkAndBrandsSection() {
   const [activeCase, setActiveCase] = useState(null)
   const sectionRef = useRef(null)
-  const videoRef = useRef(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-    if (!section || !video) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.15 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <section ref={sectionRef} id="work" className="section section--video">
-      <div className="section-video-bg" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="section-video-bg__media"
-          src="/videos/work.mp4"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-        <div className="section-video-bg__scrim" />
-      </div>
+      <LazySectionVideo src="/videos/work.mp4" sectionRef={sectionRef} />
       {/* Infinite capability marquee */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">

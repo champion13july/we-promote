@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, Calendar, Check, Mail } from 'lucide-react'
 import { BUSINESS_STAGES, CALL_SLOTS, CONTACT_OBJECTIVES } from '../data/siteData'
+import LazySectionVideo from './LazySectionVideo'
 
 export default function ContactAndFooterSection() {
   const [selectedObjectives, setSelectedObjectives] = useState([
@@ -10,27 +11,6 @@ export default function ContactAndFooterSection() {
   const [slot, setSlot] = useState(CALL_SLOTS[0].time)
   const [submitted, setSubmitted] = useState(false)
   const sectionRef = useRef(null)
-  const videoRef = useRef(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-    if (!section || !video) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
 
   const toggleObjective = (item) => {
     setSelectedObjectives((prev) =>
@@ -50,18 +30,7 @@ export default function ContactAndFooterSection() {
         id="contact"
         className="section section--bordered section--video section--video-light"
       >
-        <div className="section-video-bg" aria-hidden="true">
-          <video
-            ref={videoRef}
-            className="section-video-bg__media"
-            src="/videos/contact.mp4"
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-          <div className="section-video-bg__scrim" />
-        </div>
+        <LazySectionVideo src="/videos/contact.mp4" sectionRef={sectionRef} />
         <div className="container section-video-content">
           <div className="contact-grid">
             <div className="contact-intro">

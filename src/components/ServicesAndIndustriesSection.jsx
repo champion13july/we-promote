@@ -1,39 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { INDUSTRIES, SERVICES_LIST } from '../data/siteData'
+import LazySectionVideo from './LazySectionVideo'
 
 export default function ServicesAndIndustriesSection() {
   const [activeServiceId, setActiveServiceId] = useState(SERVICES_LIST[0].id)
   const [activeIndustryId, setActiveIndustryId] = useState(INDUSTRIES[0].id)
   const servicesSectionRef = useRef(null)
-  const servicesVideoRef = useRef(null)
   const industriesSectionRef = useRef(null)
-  const industriesVideoRef = useRef(null)
-
-  useEffect(() => {
-    const pairs = [
-      [servicesSectionRef.current, servicesVideoRef.current],
-      [industriesSectionRef.current, industriesVideoRef.current],
-    ]
-    const observers = pairs
-      .filter(([sec, vid]) => sec && vid)
-      .map(([sec, vid]) => {
-        const obs = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              vid.play().catch(() => {})
-            } else {
-              vid.pause()
-            }
-          },
-          { threshold: 0.2 }
-        )
-        obs.observe(sec)
-        return obs
-      })
-
-    return () => observers.forEach((obs) => obs.disconnect())
-  }, [])
 
   const activeService =
     SERVICES_LIST.find((s) => s.id === activeServiceId) ?? SERVICES_LIST[0]
@@ -48,18 +22,7 @@ export default function ServicesAndIndustriesSection() {
         id="services"
         className="section section--bordered section--video"
       >
-        <div className="section-video-bg" aria-hidden="true">
-          <video
-            ref={servicesVideoRef}
-            className="section-video-bg__media"
-            src="/videos/services.mp4"
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-          <div className="section-video-bg__scrim" />
-        </div>
+        <LazySectionVideo src="/videos/services.mp4" sectionRef={servicesSectionRef} />
         <div className="container section-video-content">
           <div className="section-header">
             <span className="eyebrow-mono">Capabilities</span>
@@ -119,18 +82,7 @@ export default function ServicesAndIndustriesSection() {
         id="industries"
         className="section section--bordered section--video"
       >
-        <div className="section-video-bg" aria-hidden="true">
-          <video
-            ref={industriesVideoRef}
-            className="section-video-bg__media"
-            src="/videos/industries.mp4"
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-          <div className="section-video-bg__scrim" />
-        </div>
+        <LazySectionVideo src="/videos/industries.mp4" sectionRef={industriesSectionRef} />
         <div className="container section-video-content">
           <div className="section-header">
             <span className="eyebrow-mono">Sectors &amp; Expertise</span>

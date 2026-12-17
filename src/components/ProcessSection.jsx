@@ -1,31 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { PROCESS_STEPS } from '../data/siteData'
+import LazySectionVideo from './LazySectionVideo'
 
 export default function ProcessSection() {
   const [openIndex, setOpenIndex] = useState(0)
   const sectionRef = useRef(null)
-  const videoRef = useRef(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-    if (!section || !video) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <section
@@ -33,18 +13,7 @@ export default function ProcessSection() {
       id="process"
       className="section section--bordered section--video"
     >
-      <div className="section-video-bg" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="section-video-bg__media"
-          src="/videos/process.mp4"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-        <div className="section-video-bg__scrim" />
-      </div>
+      <LazySectionVideo src="/videos/process.mp4" sectionRef={sectionRef} />
 
       <div className="container section-video-content">
         <div className="section-header">
