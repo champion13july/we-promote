@@ -28,6 +28,23 @@ export default function HeroSection() {
     return () => observer.disconnect()
   }, [entered])
 
+  useEffect(() => {
+    if (entered) return
+    const enterOnScroll = () => {
+      setEntered(true)
+      const video = videoRef.current
+      if (!video) return
+      video.muted = true
+      video.play().catch(() => {})
+    }
+    window.addEventListener('wheel', enterOnScroll, { once: true, passive: true })
+    window.addEventListener('touchmove', enterOnScroll, { once: true, passive: true })
+    return () => {
+      window.removeEventListener('wheel', enterOnScroll)
+      window.removeEventListener('touchmove', enterOnScroll)
+    }
+  }, [entered])
+
   const handleEnter = () => {
     setEntered(true)
     const video = videoRef.current
