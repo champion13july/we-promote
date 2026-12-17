@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { playLaunchChime } from '../utils/soundFx'
 
 const HOLD_DURATION_MS = 3800
 
@@ -51,6 +52,7 @@ export default function HeroSection() {
     cancelAnimationFrame(rafRef.current)
     setHoldProgress(1)
     setEntered(true)
+    playLaunchChime()
     const video = videoRef.current
     if (!video) return
     video.currentTime = 0

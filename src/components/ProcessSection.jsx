@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { PROCESS_STEPS } from '../data/siteData'
+import { playTick } from '../utils/soundFx'
 
 export default function ProcessSection() {
   const [openIndex, setOpenIndex] = useState(0)
@@ -34,7 +35,10 @@ export default function ProcessSection() {
                   type="button"
                   className="process-trigger"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                  onClick={() => {
+                    playTick()
+                    setOpenIndex(isOpen ? -1 : idx)
+                  }}
                 >
                   <div className="process-trigger__left">
                     <span className="process-num">{step.number}</span>

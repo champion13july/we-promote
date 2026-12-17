@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { INDUSTRIES, SERVICES_LIST } from '../data/siteData'
+import { playTick } from '../utils/soundFx'
 
 export default function ServicesAndIndustriesSection() {
   const [activeServiceId, setActiveServiceId] = useState(SERVICES_LIST[0].id)
@@ -35,7 +36,10 @@ export default function ServicesAndIndustriesSection() {
                     role="tab"
                     aria-selected={isActive}
                     className={`tab-item ${isActive ? 'tab-item--active' : ''}`}
-                    onClick={() => setActiveServiceId(service.id)}
+                    onClick={() => {
+                      playTick()
+                      setActiveServiceId(service.id)
+                    }}
                   >
                     <span className="tab-item__num">{service.number}</span>
                     <span className="tab-item__title">{service.title}</span>
@@ -90,7 +94,10 @@ export default function ServicesAndIndustriesSection() {
                     role="tab"
                     aria-selected={isActive}
                     className={`tab-item ${isActive ? 'tab-item--active' : ''}`}
-                    onClick={() => setActiveIndustryId(industry.id)}
+                    onClick={() => {
+                      playTick()
+                      setActiveIndustryId(industry.id)
+                    }}
                   >
                     <span className="tab-item__num">{industry.number}</span>
                     <span className="tab-item__title">{industry.title}</span>
