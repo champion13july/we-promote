@@ -1,22 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Rocket } from 'lucide-react'
-
-const HOLD_DURATION_MS = 3800
+import { useEffect, useRef } from 'react'
+import { ArrowRight } from 'lucide-react'
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
-  const introVideoRef = useRef(null)
-  const rafRef = useRef(null)
-  const holdStartRef = useRef(null)
-  const [entered, setEntered] = useState(false)
-  const [isHolding, setIsHolding] = useState(false)
-  const [holdProgress, setHoldProgress] = useState(0)
 
   useEffect(() => {
     const section = sectionRef.current
     const video = videoRef.current
-    if (!section || !video || !entered) return
+    if (!section || !video) return
+
+    const unlockAudio = () => {
+      if (video.ended) return
+      video.muted = false
+      video.volume = 1
+      video.play().catch(() => {})
+      window.removeEventListener('touchend', unlockAudio)
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('click', unlockAudio)
+    }
+
+    window.addEventListener('touchend', unlockAudio, { passive: true })
+    window.addEventListener('pointerdown', unlockAudio, { passive: true })
+    window.addEventListener('click', unlockAudio, { passive: true })
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -32,109 +38,16 @@ export default function HeroSection() {
     )
 
     observer.observe(section)
-    return () => observer.disconnect()
-  }, [entered])
-
-  useEffect(() => {
-    if (entered) return
-    const enterOnScroll = () => {
-      setEntered(true)
-      const video = videoRef.current
-      if (!video) return
-      video.muted = true
-      video.play().catch(() => {})
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('touchend', unlockAudio)
+      window.removeEventListener('pointerdown', unlockAudio)
+      window.removeEventListener('click', unlockAudio)
     }
-    window.addEventListener('wheel', enterOnScroll, { once: true, passive: true })
-    return () => window.removeEventListener('wheel', enterOnScroll)
-  }, [entered])
-
-  const completeLaunch = () => {
-    cancelAnimationFrame(rafRef.current)
-    setIsHolding(false)
-    setHoldProgress(1)
-    setEntered(true)
-    const video = videoRef.current
-    if (!video) return
-    video.currentTime = 0
-    video.muted = false
-    video.volume = 1
-    video.play().catch(() => {})
-  }
-
-  const startHold = () => {
-    if (entered) return
-    setIsHolding(true)
-    holdStartRef.current = performance.now()
-    const introVid = introVideoRef.current
-    if (introVid) {
-      introVid.play().catch(() => {})
-    }
-
-    const tick = (now) => {
-      const elapsed = now - holdStartRef.current
-      const pct = Math.min(1, elapsed / HOLD_DURATION_MS)
-      setHoldProgress(pct)
-      if (pct >= 1) {
-        completeLaunch()
-      } else {
-        rafRef.current = requestAnimationFrame(tick)
-      }
-    }
-    rafRef.current = requestAnimationFrame(tick)
-  }
-
-  const cancelHold = () => {
-    if (entered) return
-    cancelAnimationFrame(rafRef.current)
-    setIsHolding(false)
-    setHoldProgress(0)
-    const introVid = introVideoRef.current
-    if (introVid) {
-      introVid.pause()
-    }
-  }
-
-  const dashOffset = 226.2 * (1 - holdProgress)
+  }, [])
 
   return (
     <section ref={sectionRef} className="hero" aria-label="We Promote Hero">
-      {!entered && (
-        <div
-          className="enter-overlay enter-launch"
-          onPointerDown={startHold}
-          onPointerUp={cancelHold}
-          onPointerLeave={cancelHold}
-          onPointerCancel={cancelHold}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <video
-            ref={introVideoRef}
-            className="enter-launch__video"
-            src="/videos/intro-launch.mp4"
-            muted
-            playsInline
-            preload="auto"
-          />
-          <div className="enter-launch__scrim" aria-hidden="true" />
-
-          <div className="enter-launch__top">
-            <h2 className="enter-overlay__title">
-              We <span className="editorial-italic">Promote</span>
-            </h2>
-          </div>
-
-          <div className="enter-launch__bottom">
-            <p className="enter-overlay__sub">Hold to Launch</p>
-            <div className="hold-bar" aria-hidden="true">
-              <div
-                className="hold-bar__fill"
-                style={{ transform: `scaleX(${holdProgress})` }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
       <div className="hero__ambient" aria-hidden="true" />
 
       <div className="hero__container">
@@ -185,6 +98,8 @@ export default function HeroSection() {
               ref={videoRef}
               className="hero__video"
               src="/hero-welcome.mp4"
+              autoPlay
+              muted
               playsInline
               preload="auto"
             />

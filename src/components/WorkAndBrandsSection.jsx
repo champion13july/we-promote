@@ -1,15 +1,12 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { CASE_STUDIES, FEATURED_BRANDS, MARQUEE_TAGS } from '../data/siteData'
-import LazySectionVideo from './LazySectionVideo'
 
 export default function WorkAndBrandsSection() {
   const [activeCase, setActiveCase] = useState(null)
-  const sectionRef = useRef(null)
 
   return (
-    <section ref={sectionRef} id="work" className="section section--video">
-      <LazySectionVideo src="/videos/work.mp4" sectionRef={sectionRef} />
+    <section id="work" className="section reveal-section">
       {/* Infinite capability marquee */}
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">

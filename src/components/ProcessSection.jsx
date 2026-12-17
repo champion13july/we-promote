@@ -1,19 +1,12 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { PROCESS_STEPS } from '../data/siteData'
-import LazySectionVideo from './LazySectionVideo'
 
 export default function ProcessSection() {
   const [openIndex, setOpenIndex] = useState(0)
-  const sectionRef = useRef(null)
 
   return (
-    <section
-      ref={sectionRef}
-      id="process"
-      className="section section--bordered section--video"
-    >
-      <LazySectionVideo src="/videos/process.mp4" sectionRef={sectionRef} />
+    <section id="process" className="section section--bordered reveal-section">
 
       <div className="container section-video-content">
         <div className="section-header">

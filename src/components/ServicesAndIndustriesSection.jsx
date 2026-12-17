@@ -1,13 +1,10 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { INDUSTRIES, SERVICES_LIST } from '../data/siteData'
-import LazySectionVideo from './LazySectionVideo'
 
 export default function ServicesAndIndustriesSection() {
   const [activeServiceId, setActiveServiceId] = useState(SERVICES_LIST[0].id)
   const [activeIndustryId, setActiveIndustryId] = useState(INDUSTRIES[0].id)
-  const servicesSectionRef = useRef(null)
-  const industriesSectionRef = useRef(null)
 
   const activeService =
     SERVICES_LIST.find((s) => s.id === activeServiceId) ?? SERVICES_LIST[0]
@@ -17,12 +14,7 @@ export default function ServicesAndIndustriesSection() {
   return (
     <>
       {/* Services */}
-      <section
-        ref={servicesSectionRef}
-        id="services"
-        className="section section--bordered section--video"
-      >
-        <LazySectionVideo src="/videos/services.mp4" sectionRef={servicesSectionRef} />
+      <section id="services" className="section section--bordered reveal-section">
         <div className="container section-video-content">
           <div className="section-header">
             <span className="eyebrow-mono">Capabilities</span>
@@ -77,12 +69,7 @@ export default function ServicesAndIndustriesSection() {
       </section>
 
       {/* Industries */}
-      <section
-        ref={industriesSectionRef}
-        id="industries"
-        className="section section--bordered section--video"
-      >
-        <LazySectionVideo src="/videos/industries.mp4" sectionRef={industriesSectionRef} />
+      <section id="industries" className="section section--bordered reveal-section">
         <div className="container section-video-content">
           <div className="section-header">
             <span className="eyebrow-mono">Sectors &amp; Expertise</span>

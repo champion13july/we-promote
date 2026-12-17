@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ArrowUpRight, Calendar, Check, Mail } from 'lucide-react'
 import { BUSINESS_STAGES, CALL_SLOTS, CONTACT_OBJECTIVES } from '../data/siteData'
-import LazySectionVideo from './LazySectionVideo'
 
 export default function ContactAndFooterSection() {
   const [selectedObjectives, setSelectedObjectives] = useState([
@@ -10,7 +9,6 @@ export default function ContactAndFooterSection() {
   const [stage, setStage] = useState(BUSINESS_STAGES[1])
   const [slot, setSlot] = useState(CALL_SLOTS[0].time)
   const [submitted, setSubmitted] = useState(false)
-  const sectionRef = useRef(null)
 
   const toggleObjective = (item) => {
     setSelectedObjectives((prev) =>
@@ -25,12 +23,7 @@ export default function ContactAndFooterSection() {
 
   return (
     <>
-      <section
-        ref={sectionRef}
-        id="contact"
-        className="section section--bordered section--video section--video-light"
-      >
-        <LazySectionVideo src="/videos/contact.mp4" sectionRef={sectionRef} />
+      <section id="contact" className="section section--bordered reveal-section">
         <div className="container section-video-content">
           <div className="contact-grid">
             <div className="contact-intro">

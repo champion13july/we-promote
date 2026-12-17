@@ -1,18 +1,9 @@
-import { useRef } from 'react'
 import { Globe2 } from 'lucide-react'
 import { COUNTRIES, PILLARS } from '../data/siteData'
-import LazySectionVideo from './LazySectionVideo'
 
 export default function BrandPillarsSection() {
-  const sectionRef = useRef(null)
-
   return (
-    <section
-      ref={sectionRef}
-      id="about"
-      className="section section--bordered section--video"
-    >
-      <LazySectionVideo src="/videos/about.mp4" sectionRef={sectionRef} />
+    <section id="about" className="section section--bordered reveal-section">
 
       <div className="container section-video-content">
         <div className="pillars-header">
