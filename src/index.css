@@ -58,8 +58,7 @@ button {
 }
 
 .navbar--scrolled {
-  background: rgba(11, 20, 21, 0.86);
-  backdrop-filter: blur(14px);
+  background: rgba(11, 20, 21, 0.94);
   border-bottom: 1px solid var(--border-glass);
 }
 
@@ -180,9 +179,8 @@ button {
   gap: 0.5rem;
   padding: 0.38rem 0.88rem;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(15, 34, 42, 0.88);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  backdrop-filter: blur(10px);
   font-size: 0.82rem;
   font-weight: 500;
   color: #bae6fd;
@@ -1399,6 +1397,7 @@ button {
 .section--video {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
 }
 
 .section-video-bg {
