@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Rocket } from 'lucide-react'
 
-const HOLD_DURATION_MS = 1200
+const HOLD_DURATION_MS = 3800
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
