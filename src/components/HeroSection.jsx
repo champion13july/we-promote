@@ -75,10 +75,18 @@ export default function HeroSection() {
               <Volume2 size={24} />
             </div>
           </div>
-          <h2 className="enter-overlay__title">
-            We <span className="editorial-italic">Promote</span>
+          <h2 className="enter-overlay__title" aria-label="We Promote">
+            {'We Promote'.split('').map((char, idx) => (
+              <span
+                key={idx}
+                className={`enter-letter ${idx >= 3 ? 'editorial-italic' : ''}`}
+                style={{ animationDelay: `${idx * 0.065}s` }}
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </span>
+            ))}
           </h2>
-          <p className="enter-overlay__sub">Tap anywhere to enter</p>
+          <p className="enter-overlay__sub">Tap to enter</p>
         </div>
       )}
 
