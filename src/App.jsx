@@ -7,6 +7,7 @@ import WorkAndBrandsSection from './components/WorkAndBrandsSection'
 import ServicesAndIndustriesSection from './components/ServicesAndIndustriesSection'
 import ProcessSection from './components/ProcessSection'
 import ContactAndFooterSection from './components/ContactAndFooterSection'
+import NovaGuide from './components/NovaGuide'
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -28,6 +29,7 @@ export default function App() {
         <ProcessSection />
         <ContactAndFooterSection />
       </main>
+      <NovaGuide />
       <SpeedInsights />
     </div>
   )

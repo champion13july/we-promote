@@ -1820,3 +1820,96 @@ button {
   transform-origin: left center;
   will-change: transform;
 }
+
+/* Nova Interactive Scroll Guide */
+.nova-guide {
+  position: fixed;
+  bottom: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  max-width: 340px;
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), right 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.nova-guide--right {
+  right: 1.5rem;
+  flex-direction: row;
+}
+
+.nova-guide--left {
+  left: 1.5rem;
+  flex-direction: row-reverse;
+}
+
+.nova-guide__bubble {
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgba(11, 20, 21, 0.94);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.nova-guide__tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.nova-guide__text {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #f4f8fc;
+}
+
+.nova-guide__avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+  background: #0d1717;
+}
+
+.nova-guide__avatar video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35);
+}
+
+@media (max-width: 768px) {
+  .nova-guide {
+    bottom: 1rem;
+    max-width: 260px;
+  }
+
+  .nova-guide--right {
+    right: 0.85rem;
+  }
+
+  .nova-guide--left {
+    left: 0.85rem;
+  }
+
+  .nova-guide__avatar {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nova-guide__bubble {
+    padding: 0.65rem 0.8rem;
+  }
+
+  .nova-guide__text {
+    font-size: 0.76rem;
+  }
+}
