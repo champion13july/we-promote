@@ -1804,3 +1804,19 @@ button {
 .enter-launch__video {
   opacity: 0.72;
 }
+
+.hold-bar {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.hold-bar__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left center;
+  will-change: transform;
+}

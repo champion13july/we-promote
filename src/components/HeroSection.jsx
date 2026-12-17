@@ -124,22 +124,13 @@ export default function HeroSection() {
           </div>
 
           <div className="enter-launch__bottom">
-            <div className={`hold-btn ${isHolding ? 'hold-btn--active' : ''}`}>
-              <svg className="hold-btn__ring" viewBox="0 0 80 80" aria-hidden="true">
-                <circle className="hold-btn__track" cx="40" cy="40" r="36" />
-                <circle
-                  className="hold-btn__progress"
-                  cx="40"
-                  cy="40"
-                  r="36"
-                  style={{ strokeDashoffset: dashOffset }}
-                />
-              </svg>
-              <div className="hold-btn__core">
-                <Rocket size={22} />
-              </div>
-            </div>
             <p className="enter-overlay__sub">Hold to Launch</p>
+            <div className="hold-bar" aria-hidden="true">
+              <div
+                className="hold-bar__fill"
+                style={{ transform: `scaleX(${holdProgress})` }}
+              />
+            </div>
           </div>
         </div>
       )}
